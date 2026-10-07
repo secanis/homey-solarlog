@@ -1,0 +1,57 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.title"></h1>
+  <p class="homey-subtitle" data-i18n="pair.subtitle"></p>
+</header>
+
+<form class="homey-form" id="connect-form">
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="ip" data-i18n="pair.ip"></label>
+    <input class="homey-form-input" type="text" id="ip" placeholder="192.168.1.100" autocomplete="off" inputmode="url" />
+  </div>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="password" data-i18n="pair.password"></label>
+    <input class="homey-form-input" type="password" id="password" autocomplete="off" />
+    <p class="homey-form-hint" data-i18n="pair.password_hint"></p>
+  </div>
+
+  <button type="submit" class="homey-button-primary-full" id="connect" data-i18n="pair.connect"></button>
+</form>
+
+<script type="application/javascript">
+  var form = document.getElementById('connect-form');
+  var button = document.getElementById('connect');
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    var ip = document.getElementById('ip').value.trim();
+    var password = document.getElementById('password').value;
+    if (!ip) {
+      Homey.alert(Homey.__('pair.ip_required'));
+      return;
+    }
+
+    button.classList.add('is-loading');
+    button.disabled = true;
+
+    Homey.emit('connect', { ip: ip, password: password })
+      .then(function (device) {
+        return Homey.createDevice({
+          name: device.name,
+          data: device.data,
+          settings: device.settings,
+        });
+      })
+      .then(function () {
+        Homey.done();
+      })
+      .catch(function (err) {
+        button.classList.remove('is-loading');
+        button.disabled = false;
+        Homey.alert(Homey.__('pair.failed', { error: err.message || err }), 'error');
+      });
+  });
+
+  document.getElementById('ip').focus();
+</script>

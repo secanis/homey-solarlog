@@ -1,0 +1,12 @@
+{
+  "pair": {
+    "title": "Solar-Log verbinden",
+    "subtitle": "Gib die Adresse deines Solar-Log im lokalen Netzwerk ein.",
+    "ip": "IP-Adresse",
+    "password": "Benutzer-Passwort (optional)",
+    "password_hint": "Nur nötig, wenn der Benutzerbereich des Solar-Log passwortgeschützt ist.",
+    "connect": "Verbinden",
+    "ip_required": "Bitte gib die IP-Adresse deines Solar-Log ein.",
+    "failed": "Verbindung zum Solar-Log fehlgeschlagen: __error__"
+  }
+}

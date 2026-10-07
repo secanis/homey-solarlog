@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": { "en": "Utilization", "de": "Auslastung" },
+  "desc": {
+    "en": "Current AC output relative to the installed generator power",
+    "de": "Aktuelle AC-Leistung im Verhältnis zur installierten Generatorleistung"
+  },
+  "units": { "en": "%" },
+  "decimals": 1,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/utilization.svg"
+}

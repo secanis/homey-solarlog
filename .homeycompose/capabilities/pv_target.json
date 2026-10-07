@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": { "en": "Target yield", "de": "Soll-Ertrag" },
+  "desc": {
+    "en": "Expected yield based on the forecast configured in the Solar-Log",
+    "de": "Erwarteter Ertrag gemäss der im Solar-Log hinterlegten Prognose"
+  },
+  "units": { "en": "kWh" },
+  "decimals": 0,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/target.svg"
+}

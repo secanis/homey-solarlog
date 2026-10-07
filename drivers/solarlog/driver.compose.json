@@ -1,0 +1,238 @@
+{
+  "name": {
+    "en": "Solar-Log"
+  },
+  "class": "solarpanel",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "capabilities": [
+    "measure_power",
+    "meter_power",
+    "meter_power.today",
+    "meter_power.yesterday",
+    "meter_power.month",
+    "meter_power.year",
+    "measure_power.dc",
+    "measure_voltage.dc",
+    "measure_current.dc",
+    "measure_voltage.ac",
+    "pv_utilization",
+    "inverter_efficiency",
+    "pv_target.month",
+    "pv_target_progress.month",
+    "pv_target.year",
+    "pv_target_progress.year"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "title": {
+        "en": "AC power",
+        "de": "AC-Leistung"
+      }
+    },
+    "meter_power": {
+      "title": {
+        "en": "Total yield",
+        "de": "Gesamtertrag"
+      },
+      "decimals": 1
+    },
+    "meter_power.today": {
+      "title": {
+        "en": "Yield today",
+        "de": "Ertrag heute"
+      },
+      "decimals": 2
+    },
+    "meter_power.yesterday": {
+      "title": {
+        "en": "Yield yesterday",
+        "de": "Ertrag gestern"
+      },
+      "decimals": 2
+    },
+    "meter_power.month": {
+      "title": {
+        "en": "Yield this month",
+        "de": "Ertrag diesen Monat"
+      },
+      "decimals": 1
+    },
+    "meter_power.year": {
+      "title": {
+        "en": "Yield this year",
+        "de": "Ertrag dieses Jahr"
+      },
+      "decimals": 0
+    },
+    "measure_power.dc": {
+      "title": {
+        "en": "DC power",
+        "de": "DC-Leistung"
+      }
+    },
+    "measure_voltage.dc": {
+      "title": {
+        "en": "DC voltage",
+        "de": "DC-Spannung"
+      }
+    },
+    "measure_current.dc": {
+      "title": {
+        "en": "DC current",
+        "de": "DC-Strom"
+      },
+      "decimals": 2
+    },
+    "measure_voltage.ac": {
+      "title": {
+        "en": "AC voltage",
+        "de": "AC-Spannung"
+      }
+    },
+    "pv_target.month": {
+      "title": {
+        "en": "Target yield this month",
+        "de": "Soll-Ertrag diesen Monat"
+      }
+    },
+    "pv_target_progress.month": {
+      "title": {
+        "en": "Monthly target reached",
+        "de": "Monats-Soll erreicht"
+      }
+    },
+    "pv_target.year": {
+      "title": {
+        "en": "Target yield this year",
+        "de": "Soll-Ertrag dieses Jahr"
+      }
+    },
+    "pv_target_progress.year": {
+      "title": {
+        "en": "Yearly target reached",
+        "de": "Jahres-Soll erreicht"
+      }
+    }
+  },
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Connection",
+        "de": "Verbindung"
+      },
+      "children": [
+        {
+          "id": "ip",
+          "type": "text",
+          "label": {
+            "en": "IP address",
+            "de": "IP-Adresse"
+          },
+          "value": ""
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": {
+            "en": "User password",
+            "de": "Benutzer-Passwort"
+          },
+          "hint": {
+            "en": "Only needed if the user area of the Solar-Log is password protected.",
+            "de": "Nur nötig, wenn der Benutzerbereich des Solar-Log passwortgeschützt ist."
+          },
+          "value": ""
+        },
+        {
+          "id": "poll_interval",
+          "type": "number",
+          "label": {
+            "en": "Poll interval",
+            "de": "Abfrageintervall"
+          },
+          "hint": {
+            "en": "How often the live values are read from the Solar-Log.",
+            "de": "Wie oft die Live-Werte vom Solar-Log gelesen werden."
+          },
+          "units": {
+            "en": "seconds",
+            "de": "Sekunden"
+          },
+          "value": 30,
+          "min": 10,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Solar-Log information",
+        "de": "Solar-Log Informationen"
+      },
+      "children": [
+        {
+          "id": "info_serial",
+          "type": "label",
+          "label": {
+            "en": "Serial number",
+            "de": "Seriennummer"
+          },
+          "value": "-"
+        },
+        {
+          "id": "info_firmware",
+          "type": "label",
+          "label": {
+            "en": "Firmware",
+            "de": "Firmware"
+          },
+          "value": "-"
+        },
+        {
+          "id": "info_mac",
+          "type": "label",
+          "label": {
+            "en": "MAC address",
+            "de": "MAC-Adresse"
+          },
+          "value": "-"
+        },
+        {
+          "id": "info_install_date",
+          "type": "label",
+          "label": {
+            "en": "Installation date",
+            "de": "Installationsdatum"
+          },
+          "value": "-"
+        },
+        {
+          "id": "info_installed_power",
+          "type": "label",
+          "label": {
+            "en": "Installed power",
+            "de": "Installierte Leistung"
+          },
+          "value": "-"
+        }
+      ]
+    }
+  ],
+  "pair": [
+    {
+      "id": "connect"
+    }
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  }
+}

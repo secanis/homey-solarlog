@@ -1,0 +1,21 @@
+{
+  "name": "ch.secanis.homey-solarlog",
+  "version": "2.0.0",
+  "description": "Solar-Log PV production monitoring for Homey",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "lint": "tsc --noEmit",
+    "validate": "homey app validate --level publish"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3"
+  },
+  "devDependencies": {
+    "@tsconfig/node22": "^22.0.6",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
+    "@types/node": "^22.20.5",
+    "typescript": "^7.0.2"
+  }
+}

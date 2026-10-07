@@ -1,0 +1,398 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "ch.secanis.homey-solarlog",
+  "version": "2.0.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "brandColor": "#033e7b",
+  "name": {
+    "en": "Solar-Log"
+  },
+  "description": {
+    "en": "Track the production of your solar panels",
+    "de": "Behalte die Produktion deiner Solaranlage im Blick"
+  },
+  "category": "energy",
+  "platforms": [
+    "local"
+  ],
+  "tags": {
+    "en": [
+      "solar",
+      "solar-log",
+      "solarlog",
+      "pv",
+      "photovoltaic",
+      "inverter"
+    ],
+    "de": [
+      "solar",
+      "solar-log",
+      "solarlog",
+      "pv",
+      "photovoltaik",
+      "wechselrichter"
+    ]
+  },
+  "author": {
+    "name": "secanis.ch",
+    "email": "support@secanis.ch"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Matthias Baldi",
+        "email": "matthias.baldi@secanis.ch"
+      }
+    ]
+  },
+  "contributing": {
+    "donate": {
+      "paypal": {
+        "username": "maruba"
+      },
+      "githubSponsors": {
+        "username": "matthiasbaldi"
+      }
+    }
+  },
+  "images": {
+    "xlarge": "/assets/images/xlarge.png",
+    "large": "/assets/images/large.png",
+    "small": "/assets/images/small.png"
+  },
+  "homepage": "https://github.com/secanis/homey-solarlog",
+  "support": "https://github.com/secanis/homey-solarlog/issues",
+  "bugs": {
+    "url": "https://github.com/secanis/homey-solarlog/issues"
+  },
+  "source": "https://github.com/secanis/homey-solarlog",
+  "drivers": [
+    {
+      "name": {
+        "en": "Solar-Log"
+      },
+      "class": "solarpanel",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
+        "measure_power",
+        "meter_power",
+        "meter_power.today",
+        "meter_power.yesterday",
+        "meter_power.month",
+        "meter_power.year",
+        "measure_power.dc",
+        "measure_voltage.dc",
+        "measure_current.dc",
+        "measure_voltage.ac",
+        "pv_utilization",
+        "inverter_efficiency",
+        "pv_target.month",
+        "pv_target_progress.month",
+        "pv_target.year",
+        "pv_target_progress.year"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": {
+            "en": "AC power",
+            "de": "AC-Leistung"
+          }
+        },
+        "meter_power": {
+          "title": {
+            "en": "Total yield",
+            "de": "Gesamtertrag"
+          },
+          "decimals": 1
+        },
+        "meter_power.today": {
+          "title": {
+            "en": "Yield today",
+            "de": "Ertrag heute"
+          },
+          "decimals": 2
+        },
+        "meter_power.yesterday": {
+          "title": {
+            "en": "Yield yesterday",
+            "de": "Ertrag gestern"
+          },
+          "decimals": 2
+        },
+        "meter_power.month": {
+          "title": {
+            "en": "Yield this month",
+            "de": "Ertrag diesen Monat"
+          },
+          "decimals": 1
+        },
+        "meter_power.year": {
+          "title": {
+            "en": "Yield this year",
+            "de": "Ertrag dieses Jahr"
+          },
+          "decimals": 0
+        },
+        "measure_power.dc": {
+          "title": {
+            "en": "DC power",
+            "de": "DC-Leistung"
+          }
+        },
+        "measure_voltage.dc": {
+          "title": {
+            "en": "DC voltage",
+            "de": "DC-Spannung"
+          }
+        },
+        "measure_current.dc": {
+          "title": {
+            "en": "DC current",
+            "de": "DC-Strom"
+          },
+          "decimals": 2
+        },
+        "measure_voltage.ac": {
+          "title": {
+            "en": "AC voltage",
+            "de": "AC-Spannung"
+          }
+        },
+        "pv_target.month": {
+          "title": {
+            "en": "Target yield this month",
+            "de": "Soll-Ertrag diesen Monat"
+          }
+        },
+        "pv_target_progress.month": {
+          "title": {
+            "en": "Monthly target reached",
+            "de": "Monats-Soll erreicht"
+          }
+        },
+        "pv_target.year": {
+          "title": {
+            "en": "Target yield this year",
+            "de": "Soll-Ertrag dieses Jahr"
+          }
+        },
+        "pv_target_progress.year": {
+          "title": {
+            "en": "Yearly target reached",
+            "de": "Jahres-Soll erreicht"
+          }
+        }
+      },
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "de": "Verbindung"
+          },
+          "children": [
+            {
+              "id": "ip",
+              "type": "text",
+              "label": {
+                "en": "IP address",
+                "de": "IP-Adresse"
+              },
+              "value": ""
+            },
+            {
+              "id": "password",
+              "type": "password",
+              "label": {
+                "en": "User password",
+                "de": "Benutzer-Passwort"
+              },
+              "hint": {
+                "en": "Only needed if the user area of the Solar-Log is password protected.",
+                "de": "Nur nötig, wenn der Benutzerbereich des Solar-Log passwortgeschützt ist."
+              },
+              "value": ""
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval",
+                "de": "Abfrageintervall"
+              },
+              "hint": {
+                "en": "How often the live values are read from the Solar-Log.",
+                "de": "Wie oft die Live-Werte vom Solar-Log gelesen werden."
+              },
+              "units": {
+                "en": "seconds",
+                "de": "Sekunden"
+              },
+              "value": 30,
+              "min": 10,
+              "max": 300
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Solar-Log information",
+            "de": "Solar-Log Informationen"
+          },
+          "children": [
+            {
+              "id": "info_serial",
+              "type": "label",
+              "label": {
+                "en": "Serial number",
+                "de": "Seriennummer"
+              },
+              "value": "-"
+            },
+            {
+              "id": "info_firmware",
+              "type": "label",
+              "label": {
+                "en": "Firmware",
+                "de": "Firmware"
+              },
+              "value": "-"
+            },
+            {
+              "id": "info_mac",
+              "type": "label",
+              "label": {
+                "en": "MAC address",
+                "de": "MAC-Adresse"
+              },
+              "value": "-"
+            },
+            {
+              "id": "info_install_date",
+              "type": "label",
+              "label": {
+                "en": "Installation date",
+                "de": "Installationsdatum"
+              },
+              "value": "-"
+            },
+            {
+              "id": "info_installed_power",
+              "type": "label",
+              "label": {
+                "en": "Installed power",
+                "de": "Installierte Leistung"
+              },
+              "value": "-"
+            }
+          ]
+        }
+      ],
+      "pair": [
+        {
+          "id": "connect"
+        }
+      ],
+      "images": {
+        "small": "/drivers/solarlog/assets/images/small.png",
+        "large": "/drivers/solarlog/assets/images/large.png",
+        "xlarge": "/drivers/solarlog/assets/images/xlarge.png"
+      },
+      "id": "solarlog"
+    }
+  ],
+  "capabilities": {
+    "inverter_efficiency": {
+      "type": "number",
+      "title": {
+        "en": "Inverter efficiency",
+        "de": "Wechselrichter-Wirkungsgrad"
+      },
+      "desc": {
+        "en": "AC output divided by DC input, only calculated above 100 W DC",
+        "de": "AC-Leistung geteilt durch DC-Leistung, erst ab 100 W DC berechnet"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 1,
+      "min": 0,
+      "max": 100,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/efficiency.svg"
+    },
+    "pv_target": {
+      "type": "number",
+      "title": {
+        "en": "Target yield",
+        "de": "Soll-Ertrag"
+      },
+      "desc": {
+        "en": "Expected yield based on the forecast configured in the Solar-Log",
+        "de": "Erwarteter Ertrag gemäss der im Solar-Log hinterlegten Prognose"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/target.svg"
+    },
+    "pv_target_progress": {
+      "type": "number",
+      "title": {
+        "en": "Target reached",
+        "de": "Soll erreicht"
+      },
+      "desc": {
+        "en": "Produced energy as a share of the target yield",
+        "de": "Produzierte Energie als Anteil des Soll-Ertrags"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 1,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/target.svg"
+    },
+    "pv_utilization": {
+      "type": "number",
+      "title": {
+        "en": "Utilization",
+        "de": "Auslastung"
+      },
+      "desc": {
+        "en": "Current AC output relative to the installed generator power",
+        "de": "Aktuelle AC-Leistung im Verhältnis zur installierten Generatorleistung"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 1,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/utilization.svg"
+    }
+  }
+}

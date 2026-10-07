@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <g fill="none" stroke="#000" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sun -->
+    <circle cx="480" cy="230" r="100"/>
+    <path d="M480 80v-50M480 380v50M330 230h-50M630 230h50M374 124l-35-35M586 124l35-35M374 336l-35 35M586 336l35 35"/>
+    <!-- Panel -->
+    <path d="M250 520h460l90 280H160z"/>
+    <path d="M205 660h550M403 520l-27 280M557 520l27 280"/>
+    <!-- Stand -->
+    <path d="M480 800v100M380 900h200"/>
+  </g>
+</svg>

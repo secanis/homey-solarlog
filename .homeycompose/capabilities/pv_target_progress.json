@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": { "en": "Target reached", "de": "Soll erreicht" },
+  "desc": {
+    "en": "Produced energy as a share of the target yield",
+    "de": "Produzierte Energie als Anteil des Soll-Ertrags"
+  },
+  "units": { "en": "%" },
+  "decimals": 1,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/target.svg"
+}

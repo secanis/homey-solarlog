@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": { "en": "Inverter efficiency", "de": "Wechselrichter-Wirkungsgrad" },
+  "desc": {
+    "en": "AC output divided by DC input, only calculated above 100 W DC",
+    "de": "AC-Leistung geteilt durch DC-Leistung, erst ab 100 W DC berechnet"
+  },
+  "units": { "en": "%" },
+  "decimals": 1,
+  "min": 0,
+  "max": 100,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/efficiency.svg"
+}
