@@ -38,3 +38,7 @@ homey app run
 `homey app validate --level publish` checks the app against the store requirements.
 
 Object IDs are documented in the [ioBroker Solar-Log adapter](https://github.com/iobroker-community-adapters/ioBroker.solarlog/blob/master/docs/solarlog_dataobjects.md).
+
+## Image credits
+
+App image: [Image by wirestock on Magnific](https://www.magnific.com/free-photo/aerial-view-private-house-with-solar-panels-roof_10292215.htm).

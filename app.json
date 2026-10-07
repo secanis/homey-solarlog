@@ -57,9 +57,9 @@
     }
   },
   "images": {
-    "xlarge": "/assets/images/xlarge.png",
-    "large": "/assets/images/large.png",
-    "small": "/assets/images/small.png"
+    "xlarge": "/assets/images/xlarge.jpg",
+    "large": "/assets/images/large.jpg",
+    "small": "/assets/images/small.jpg"
   },
   "homepage": "https://github.com/secanis/homey-solarlog",
   "support": "https://github.com/secanis/homey-solarlog/issues",
@@ -323,9 +323,9 @@
         }
       ],
       "images": {
-        "small": "/drivers/solarlog/assets/images/small.png",
-        "large": "/drivers/solarlog/assets/images/large.png",
-        "xlarge": "/drivers/solarlog/assets/images/xlarge.png"
+        "small": "/drivers/solarlog/assets/images/small.jpg",
+        "large": "/drivers/solarlog/assets/images/large.jpg",
+        "xlarge": "/drivers/solarlog/assets/images/xlarge.jpg"
       },
       "id": "solarlog"
     }
