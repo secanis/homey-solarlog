@@ -1,12 +1,15 @@
 {
   "pair": {
     "title": "Solar-Log verbinden",
-    "subtitle": "Gib die Adresse deines Solar-Log im lokalen Netzwerk ein.",
-    "ip": "IP-Adresse",
-    "password": "Benutzer-Passwort (optional)",
-    "password_hint": "Nur nötig, wenn der Benutzerbereich des Solar-Log passwortgeschützt ist.",
+    "requirement": "Aktiviere zuerst die Open JSON-Schnittstelle im Solar-Log Webinterface unter Konfiguration → System → Zugangskontrolle.",
+    "connection": "Solar-Log",
+    "address": "IP-Adresse, Hostname oder URL",
+    "address_placeholder": "192.168.1.100",
+    "auth": "Reverse Proxy mit Basic Auth (optional)",
+    "username": "Benutzername",
+    "password": "Passwort",
     "connect": "Verbinden",
-    "ip_required": "Bitte gib die IP-Adresse deines Solar-Log ein.",
+    "address_required": "Bitte gib die Adresse deines Solar-Log ein.",
     "failed": "Verbindung zum Solar-Log fehlgeschlagen: __error__"
   }
 }

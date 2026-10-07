@@ -2,8 +2,9 @@ import Homey from 'homey';
 import SolarLogApi, { SolarLogLiveData, SolarLogSystemInfo } from '../../lib/SolarLogApi';
 
 interface Settings {
-  ip: string;
-  password: string;
+  address: string;
+  auth_username: string;
+  auth_password: string;
   poll_interval: number;
 }
 
@@ -20,7 +21,7 @@ const TARGET_CAPABILITIES = [
   'pv_target_progress.year',
 ];
 
-export default class SolarLogDevice extends Homey.Device {
+class SolarLogDevice extends Homey.Device {
   private api!: SolarLogApi;
   private pollTimer: NodeJS.Timeout | null = null;
   private infoTimer: NodeJS.Timeout | null = null;
@@ -31,13 +32,13 @@ export default class SolarLogDevice extends Homey.Device {
     await this.migrateCapabilities();
 
     const settings = this.getSettings() as Settings;
-    this.api = new SolarLogApi(settings.ip, settings.password || null);
+    this.api = createApi(settings);
 
     await this.refreshSystemInfo();
     this.infoTimer = this.homey.setInterval(() => this.refreshSystemInfo(), SYSTEM_INFO_INTERVAL_MS);
     this.startPolling(settings.poll_interval);
 
-    this.log(`Solar-Log device initialized (${settings.ip})`);
+    this.log(`Solar-Log device initialized (${settings.address})`);
   }
 
   override async onSettings({ newSettings, changedKeys }: {
@@ -47,8 +48,8 @@ export default class SolarLogDevice extends Homey.Device {
   }): Promise<string | void> {
     const settings = newSettings as unknown as Settings;
 
-    if (changedKeys.includes('ip') || changedKeys.includes('password')) {
-      const api = new SolarLogApi(settings.ip, settings.password || null);
+    if (changedKeys.some((key) => ['address', 'auth_username', 'auth_password'].includes(key))) {
+      const api = createApi(settings);
       // Throwing rejects the new settings and shows the message to the user
       await api.testConnection();
       this.api = api;
@@ -218,7 +219,16 @@ export default class SolarLogDevice extends Homey.Device {
   }
 }
 
+function createApi(settings: Settings): SolarLogApi {
+  const auth = settings.auth_username
+    ? { username: settings.auth_username, password: settings.auth_password ?? '' }
+    : null;
+  return new SolarLogApi(settings.address ?? '', auth);
+}
+
 function round(value: number, decimals: number): number {
   const factor = 10 ** decimals;
   return Math.round(value * factor) / factor;
 }
+
+export = SolarLogDevice;

@@ -1,19 +1,30 @@
 <header class="homey-header">
-  <h1 class="homey-title" data-i18n="pair.title"></h1>
-  <p class="homey-subtitle" data-i18n="pair.subtitle"></p>
+  <p class="homey-subtitle" data-i18n="pair.requirement"></p>
 </header>
 
 <form class="homey-form" id="connect-form">
-  <div class="homey-form-group">
-    <label class="homey-form-label" for="ip" data-i18n="pair.ip"></label>
-    <input class="homey-form-input" type="text" id="ip" placeholder="192.168.1.100" autocomplete="off" inputmode="url" />
-  </div>
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="pair.connection"></legend>
 
-  <div class="homey-form-group">
-    <label class="homey-form-label" for="password" data-i18n="pair.password"></label>
-    <input class="homey-form-input" type="password" id="password" autocomplete="off" />
-    <p class="homey-form-hint" data-i18n="pair.password_hint"></p>
-  </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="address" data-i18n="pair.address"></label>
+      <input class="homey-form-input" type="text" id="address" autocomplete="off" autocapitalize="off" inputmode="url" />
+    </div>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="pair.auth"></legend>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="username" data-i18n="pair.username"></label>
+      <input class="homey-form-input" type="text" id="username" autocomplete="off" autocapitalize="off" />
+    </div>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="password" data-i18n="pair.password"></label>
+      <input class="homey-form-input" type="password" id="password" autocomplete="off" />
+    </div>
+  </fieldset>
 
   <button type="submit" class="homey-button-primary-full" id="connect" data-i18n="pair.connect"></button>
 </form>
@@ -21,21 +32,26 @@
 <script type="application/javascript">
   var form = document.getElementById('connect-form');
   var button = document.getElementById('connect');
+  var addressInput = document.getElementById('address');
+
+  Homey.setTitle(Homey.__('pair.title'));
+  addressInput.placeholder = Homey.__('pair.address_placeholder');
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
 
-    var ip = document.getElementById('ip').value.trim();
+    var address = addressInput.value.trim();
+    var username = document.getElementById('username').value.trim();
     var password = document.getElementById('password').value;
-    if (!ip) {
-      Homey.alert(Homey.__('pair.ip_required'));
+    if (!address) {
+      Homey.alert(Homey.__('pair.address_required'), 'warning');
       return;
     }
 
     button.classList.add('is-loading');
     button.disabled = true;
 
-    Homey.emit('connect', { ip: ip, password: password })
+    Homey.emit('connect', { address: address, username: username, password: password })
       .then(function (device) {
         return Homey.createDevice({
           name: device.name,
@@ -52,6 +68,4 @@
         Homey.alert(Homey.__('pair.failed', { error: err.message || err }), 'error');
       });
   });
-
-  document.getElementById('ip').focus();
 </script>

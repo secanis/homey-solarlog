@@ -1,5 +1,3 @@
-import bcrypt from 'bcryptjs';
-
 /**
  * Production values from the official Solar-Log Open JSON object {"801":{"170":null}}.
  * Consumption fields (110-115) are deliberately not exposed: they depend on optional
@@ -44,16 +42,26 @@ const INFO_QUERY = {
 
 const TIMEOUT_MS = 10000;
 
-export class SolarLogAccessDeniedError extends Error {}
+export interface BasicAuth {
+  username: string;
+  password: string;
+}
 
 export default class SolarLogApi {
   private readonly baseUrl: string;
-  private readonly password: string | null;
-  private token = '';
+  private readonly authorization: string | null;
 
-  constructor(host: string, password: string | null = null) {
-    this.baseUrl = `http://${host.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
-    this.password = password || null;
+  /**
+   * @param address IP address or host name, optionally with port, or a full http(s) URL
+   *   (e.g. when the Solar-Log is behind a reverse proxy)
+   * @param auth optional HTTP Basic auth credentials, only needed for a reverse proxy
+   */
+  constructor(address: string, auth: BasicAuth | null = null) {
+    const trimmed = address.trim().replace(/\/+$/, '');
+    this.baseUrl = /^https?:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
+    this.authorization = auth?.username
+      ? `Basic ${Buffer.from(`${auth.username}:${auth.password}`).toString('base64')}`
+      : null;
   }
 
   async getLiveData(): Promise<SolarLogLiveData> {
@@ -86,13 +94,14 @@ export default class SolarLogApi {
 
   /**
    * Non-official objects, discovered from the Solar-Log web interface. Every field is optional
-   * because availability differs between models and firmware versions.
+   * because availability differs between models and firmware versions, and the Solar-Log denies
+   * them when the user area is password protected.
    */
   async getSystemInfo(): Promise<SolarLogSystemInfo> {
     const result = await this.query(INFO_QUERY);
 
     const str = (value: unknown): string | undefined => {
-      if (value === null || value === undefined) return undefined;
+      if (value === null || value === undefined || containsAccessDenied(value)) return undefined;
       const text = String(value).trim();
       return text && !text.startsWith('QUERY IMPOSSIBLE') ? text : undefined;
     };
@@ -119,87 +128,27 @@ export default class SolarLogApi {
   }
 
   async testConnection(): Promise<SolarLogLiveData> {
-    return this.getLiveData();
+    const live = await this.getLiveData();
+    if (!live.lastUpdate) {
+      throw new Error('Unexpected response, is the Open JSON interface enabled?');
+    }
+    return live;
   }
 
-  private async query(payload: JsonObject, retry = true): Promise<JsonObject> {
-    if (this.password && !this.token) {
-      await this.login();
-    }
-
-    try {
-      const result = await this.getjp(payload);
-      if (containsAccessDenied(result)) {
-        throw new SolarLogAccessDeniedError('Access denied');
-      }
-      return result;
-    } catch (error) {
-      if (!(error instanceof SolarLogAccessDeniedError)) throw error;
-      if (!this.password) {
-        throw new SolarLogAccessDeniedError('Access denied, the Solar-Log requires a password');
-      }
-      if (!retry) {
-        throw new SolarLogAccessDeniedError('Access denied, please check the password');
-      }
-      // Session expired: log in again and retry once
-      this.token = '';
-      return this.query(payload, false);
-    }
-  }
-
-  private async getjp(payload: JsonObject): Promise<JsonObject> {
-    const response = await this.request('/getjp', `token=${this.token};preval=none;${JSON.stringify(payload)}`);
-    if (response.status === 401 || response.status === 403) {
-      throw new SolarLogAccessDeniedError(`HTTP ${response.status}`);
-    }
-    if (!response.ok) {
-      throw new Error(`HTTP error ${response.status}`);
-    }
-
-    const text = await response.text();
-    try {
-      return JSON.parse(text) as JsonObject;
-    } catch {
-      throw new Error(`Invalid JSON from Solar-Log: ${text.substring(0, 100)}`);
-    }
-  }
-
-  private async login(): Promise<void> {
-    // 550/103: password must be bcrypt-hashed (newer firmware), 550/104: salt to hash with
-    const params = await this.getjp({ 550: { 103: null, 104: null } });
-    const loginParams = (params['550'] ?? {}) as JsonObject;
-    const hashed = loginParams['103'] === 1 || loginParams['103'] === '1' || loginParams['103'] === true;
-    const salt = typeof loginParams['104'] === 'string' ? loginParams['104'] : null;
-    const password = hashed && salt ? bcrypt.hashSync(this.password ?? '', salt) : this.password;
-
-    const response = await this.request('/login', `u=user&p=${password}`);
-    if (!response.ok) {
-      throw new SolarLogAccessDeniedError(`Login failed (HTTP ${response.status})`);
-    }
-
-    const cookie = response.headers.getSetCookie().join(';');
-    const token = /SolarLog=([^;]+)/.exec(cookie)?.[1];
-    if (!token) {
-      throw new SolarLogAccessDeniedError('Login failed, please check the password');
-    }
-    this.token = token;
-  }
-
-  private async request(path: string, body: string): Promise<Response> {
+  private async query(payload: JsonObject): Promise<JsonObject> {
     const headers: Record<string, string> = {
-      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-      'X-Requested-With': 'XMLHttpRequest',
-      'X-SL-CSRF-PROTECTION': '1',
+      'Content-Type': 'application/json',
     };
-    if (this.token) {
-      headers.Cookie = `SolarLog=${this.token}`;
+    if (this.authorization) {
+      headers.Authorization = this.authorization;
     }
 
+    let response: Response;
     try {
-      return await fetch(`${this.baseUrl}${path}`, {
+      response = await fetch(`${this.baseUrl}/getjp`, {
         method: 'POST',
         headers,
-        body,
+        body: JSON.stringify(payload),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
     } catch (error) {
@@ -208,6 +157,27 @@ export default class SolarLogApi {
       }
       throw error;
     }
+
+    if (response.status === 401) {
+      throw new Error('HTTP 401, please check the Basic auth credentials');
+    }
+    if (!response.ok) {
+      throw new Error(`HTTP error ${response.status}`);
+    }
+
+    const text = await response.text();
+    let result: JsonObject;
+    try {
+      result = JSON.parse(text) as JsonObject;
+    } catch {
+      throw new Error(`Invalid JSON from Solar-Log: ${text.substring(0, 100)}`);
+    }
+
+    // The live object is denied when the Open JSON interface is disabled
+    if (containsAccessDenied((result['801'] as JsonObject | undefined)?.['170'])) {
+      throw new Error('Access denied, please enable the Open JSON interface in the Solar-Log');
+    }
+    return result;
   }
 }
 

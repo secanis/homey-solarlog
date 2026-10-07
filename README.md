@@ -19,7 +19,13 @@ The app only covers solar **production**. Grid import, export and household cons
 
 Serial number, firmware, MAC address, installation date and installed power are shown in the device settings.
 
-Password-protected Solar-Logs are supported, including firmware versions that require a bcrypt-hashed password.
+## Requirements
+
+The app reads the official **Open JSON interface** (`/getjp`), which does not use the Solar-Log login. Enable it in the Solar-Log web interface under *Configuration → System → Access control → Open JSON interface*.
+
+The address can be an IP address, a host name (optionally with port) or a full URL. If the Solar-Log is behind a reverse proxy with HTTP Basic auth, username and password can be configured.
+
+System information and the forecast come from non-official objects. Depending on the firmware and on whether the user area is password protected, the Solar-Log may not return them; the app then simply hides those values.
 
 ## Development
 

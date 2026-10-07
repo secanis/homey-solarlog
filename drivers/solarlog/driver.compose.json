@@ -128,26 +128,17 @@
       },
       "children": [
         {
-          "id": "ip",
+          "id": "address",
           "type": "text",
           "label": {
-            "en": "IP address",
-            "de": "IP-Adresse"
+            "en": "Address",
+            "de": "Adresse"
           },
-          "value": ""
-        },
-        {
-          "id": "password",
-          "type": "password",
-          "label": {
-            "en": "User password",
-            "de": "Benutzer-Passwort"
-          },
+          "value": "",
           "hint": {
-            "en": "Only needed if the user area of the Solar-Log is password protected.",
-            "de": "Nur nötig, wenn der Benutzerbereich des Solar-Log passwortgeschützt ist."
-          },
-          "value": ""
+            "en": "IP address or host name of the Solar-Log, or a full URL such as https://solarlog.example.com when it is behind a reverse proxy.",
+            "de": "IP-Adresse oder Hostname des Solar-Log, oder eine vollständige URL wie https://solarlog.example.com, wenn er hinter einem Reverse Proxy steht."
+          }
         },
         {
           "id": "poll_interval",
@@ -167,6 +158,37 @@
           "value": 30,
           "min": 10,
           "max": 300
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Basic auth (optional)",
+        "de": "Basic Auth (optional)"
+      },
+      "children": [
+        {
+          "id": "auth_username",
+          "type": "text",
+          "label": {
+            "en": "Username",
+            "de": "Benutzername"
+          },
+          "hint": {
+            "en": "Only needed if the Solar-Log is behind a reverse proxy with HTTP Basic auth.",
+            "de": "Nur nötig, wenn der Solar-Log hinter einem Reverse Proxy mit HTTP Basic Auth steht."
+          },
+          "value": ""
+        },
+        {
+          "id": "auth_password",
+          "type": "password",
+          "label": {
+            "en": "Password",
+            "de": "Passwort"
+          },
+          "value": ""
         }
       ]
     },

@@ -1,7 +1,3 @@
-Brings the production data of your Solar-Log PV monitoring system to Homey over your local network.
+See at a glance what your solar panels are producing right now and how today, this month and this year compare to the forecast. The app reads your Solar-Log in the local network and feeds the solar production into Homey Energy, so you can use it in Flows, for example to start appliances when there is enough sun.
 
-The app shows the current AC power, the DC power, voltage and current, the AC voltage and the yield of today, yesterday, this month, this year and in total. It also calculates how much of the installed power is currently in use, the inverter efficiency and, if a forecast is configured in the Solar-Log, how much of the monthly and yearly target has been reached. The total yield is used by Homey Energy as solar production.
-
-This app only covers solar production. Measure grid import, export and household consumption with a dedicated smart meter integration, and measure individual consumers such as charging stations with their own integration.
-
-Use at your own risk. No responsibility is accepted for any damages caused by using this app.
+The app requires the Open JSON interface of the Solar-Log, which can be enabled in its web interface under Configuration, System, Access control. Household consumption and grid values are intentionally not included; use a dedicated smart meter for those.
