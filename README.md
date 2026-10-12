@@ -41,4 +41,4 @@ Object IDs are documented in the [ioBroker Solar-Log adapter](https://github.com
 
 ## Image credits
 
-App image: [Image by wirestock on Magnific](https://www.magnific.com/free-photo/aerial-view-private-house-with-solar-panels-roof_10292215.htm).
+App image: photo by Budget Bizar on [Pexels](https://www.pexels.com/). Solar-Log logo and product photo: Solar-Log GmbH.

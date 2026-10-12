@@ -27,8 +27,8 @@ Homey SDK v3 app `ch.secanis.homey-solarlog` (repo github.com/secanis/homey-sola
 `measure_power` (AC), `meter_power` (lifetime kWh, used by Homey Energy, never decreases), `meter_power.{today,yesterday,month,year}`, `measure_power.dc`, `measure_voltage.dc`, `measure_current.dc` (= Pdc/Udc), `measure_voltage.ac`, custom `pv_utilization` (Pac/installed), `inverter_efficiency` (Pac/Pdc, only ≥100 W DC), `pv_target.{month,year}` + `pv_target_progress.{month,year}` (added only if forecast exists). System info shown as label settings. Device unavailable after 3 failed polls.
 
 ## Assets (Homey App Store guidelines)
-- Icons (app, driver, capabilities): 960×960 line art, transparent, **outlined filled paths, no strokes** (strokes render empty in the "Add device" list). Convert with `picosvg`. Driver icon must differ from app icon.
-- App images 250×175/500×350/1000×700 JPG from a Magnific photo (wirestock) with attribution burned in bottom-right and credited in README.md. Driver images 75/500/1000 square JPG of the user's own Solar-Log. Always strip metadata (`magick -strip`).
+- Icons: 960×960, transparent, **filled paths only, no strokes** (strokes render empty in the "Add device" list; convert with `picosvg`). App icon = Solar-Log logo traced to a single-colour silhouette. Driver icon = Solar-Log Base outline in Athom vector style (40px lines), must differ from app icon.
+- App images 250×175/500×350/1000×700 JPG from a Pexels photo (Budget Bizar), **no overlaid text** (store rejected a burned-in credit). Driver images 75/500 PNG of the official Solar-Log Base on a **transparent background** (store rejected a photo on a wall; no xlarge, source is only 400×522). Always strip metadata.
 - `README.txt`/`README.de.txt`: store texts, plain text, 1-2 paragraphs, no URLs. `README.md` for GitHub. Changelog in `.homeychangelog.json`.
 
 ## Dev & release

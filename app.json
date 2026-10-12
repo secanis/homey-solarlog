@@ -323,9 +323,8 @@
         }
       ],
       "images": {
-        "small": "/drivers/solarlog/assets/images/small.jpg",
-        "large": "/drivers/solarlog/assets/images/large.jpg",
-        "xlarge": "/drivers/solarlog/assets/images/xlarge.jpg"
+        "small": "/drivers/solarlog/assets/images/small.png",
+        "large": "/drivers/solarlog/assets/images/large.png"
       },
       "id": "solarlog"
     }
