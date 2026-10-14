@@ -11,5 +11,8 @@
   },
   "2.0.3": {
     "en": "change app id"
+  },
+  "2.1.0": {
+    "en": "bump version"
   }
 }
