@@ -1,5 +1,5 @@
 {
-  "id": "ch.secanis.homey-solarlog",
+  "id": "ch.secanis.solarlog",
   "version": "2.0.3",
   "compatibility": ">=12.0.0",
   "sdk": 3,

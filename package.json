@@ -1,5 +1,5 @@
 {
-  "name": "ch.secanis.homey-solarlog",
+  "name": "ch.secanis.solarlog",
   "version": "2.0.0",
   "description": "Solar-Log PV production monitoring for Homey",
   "main": "app.js",

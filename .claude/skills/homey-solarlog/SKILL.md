@@ -5,7 +5,7 @@ description: Project context for the Solar-Log Homey app (architecture, API, con
 
 # Solar-Log Homey app
 
-Homey SDK v3 app `ch.secanis.homey-solarlog` (repo github.com/secanis/homey-solarlog, Homey organisation "secanis"). Reads a Solar-Log over LAN and exposes **solar production only**.
+Homey SDK v3 app `ch.secanis.solarlog` (repo github.com/secanis/homey-solarlog, Homey organisation "secanis"). Reads a Solar-Log over LAN and exposes **solar production only**. App ID must not contain "homey" (Athom store rule; old ID `ch.secanis.homey-solarlog` was rejected, resubmitted as new app).
 
 ## Scope (decided, do not re-add)
 - No household consumption (Solar-Log fields 110-115 are unreliable), no grid import/export (user has a whatwatt smart meter), no sub-devices like charging stations (own integrations), no per-inverter devices.
