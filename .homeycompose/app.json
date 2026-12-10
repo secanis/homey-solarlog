@@ -1,6 +1,6 @@
 {
   "id": "ch.secanis.solarlog",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "brandColor": "#033e7b",
